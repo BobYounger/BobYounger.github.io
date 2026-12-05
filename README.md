@@ -34,7 +34,7 @@ Front matter：
 title: ""
 date: 2026-02-13
 category: 随笔   # 后训练 | 系统 | 随笔
-series: post-training-notes   # 可选
+series: paper-notes          # 可选
 part: 1                       # 系列内顺序，可选
 tags: []
 draft: false
@@ -56,4 +56,4 @@ draft: false
 
 ## 待补
 
-见仓库里带 `TODO` 的页面，主要是 RoboMaster 队长的起止时间。`grpo-objective` 是一篇用来确认 KaTeX 的阅读笔记，不需要的话可以删掉它和 `post-training-notes` 系列。
+见仓库里带 `TODO` 的页面，主要是 RoboMaster 队长的起止时间。
