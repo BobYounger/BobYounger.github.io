@@ -31,17 +31,17 @@ const lang = Astro.params.lang as Lang;
     </section>
 
     <section class="pub-section">
+      <h2>{lang === 'zh' ? '预印本' : 'Preprint'}</h2>
       <article class="pub-item">
-        <h3>JoyNexus</h3>
-        <p>
-          {lang === 'zh' ? (
-            <><strong>华骏扬</strong>（第二作者）等</>
-          ) : (
-            <><strong>Junyang Hua</strong> (second author), et al.</>
-          )}
+        <h3>JoyNexus: Service-Oriented Multi-Tenant Post-Training for VLA Models</h3>
+        <p class="authors">
+          Haoran Sun, Wentao Zhang, <strong>Junyang Hua</strong>, Hedan Yang, Yongjian Guo, Yifei Zhang, Xiaolong Xiang, Mingxi Luo, Jing Long, Chen Zhao, Chen Zhou, Wanting Xu, Qiming Yang, Hui Zhang, Song Wang, Xiaodong Bai, Shuai Di, Xu Chu, Xiaotie Deng, Yicheng Gong, Junwu Xiong.
         </p>
-        <!-- TODO: 补上 JoyNexus 的会议或期刊和链接 -->
-        <p class="todo">{lang === 'zh' ? '会议或期刊和链接待补。' : 'Venue and link are still to be added.'}</p>
+        <p class="venue">arXiv preprint arXiv:2607.16074, July 2026 (cs.DC).</p>
+        <p class="links">
+          <a href="https://arxiv.org/abs/2607.16074">arXiv</a>
+          <a href="https://arxiv.org/pdf/2607.16074">PDF</a>
+        </p>
       </article>
     </section>
   </div>
@@ -78,8 +78,17 @@ const lang = Astro.params.lang as Lang;
     margin: 0.2rem 0;
   }
 
+  .authors {
+    line-height: 1.55;
+  }
+
   .venue {
     color: var(--text-secondary);
+  }
+
+  .links {
+    display: flex;
+    gap: 1rem;
   }
 
   .todo {
