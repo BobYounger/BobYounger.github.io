@@ -14,19 +14,18 @@ const lang = Astro.params.lang as Lang;
     <h1>{lang === 'zh' ? '论文' : 'Publications'}</h1>
 
     <section class="pub-section">
-      <h2>{lang === 'zh' ? '已接收' : 'Accepted'}</h2>
+      <h2>{lang === 'zh' ? '已发表' : 'Published'}</h2>
       <article class="pub-item">
-        <h3>WRASTLE: STL + PSRO safe RL</h3>
-        <p>
-          {lang === 'zh' ? (
-            <><strong>华骏扬</strong>（第一作者）等</>
-          ) : (
-            <><strong>Junyang Hua</strong> (first author), et al.</>
-          )}
+        <h3>WRASTLE: Worst-case Recurrent Adversarial Signal Temporal Learning Equilibrium</h3>
+        <p class="authors">
+          <strong>Junyang Hua</strong>, Hao Fang, Bochen Xu, Zhenhuan Ma, Xinkai Liang, Huixuan Chan.
         </p>
-        <p class="venue">IROS 2026 · {lang === 'zh' ? '已接收' : 'accepted'}</p>
-        <!-- TODO: 补上论文的完整标题、作者列表和链接 -->
-        <p class="todo">{lang === 'zh' ? '完整标题、作者列表和链接待补。' : 'Full title, author list, and link are still to be added.'}</p>
+        <p class="venue">IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS 2026), published 2026-09-01.</p>
+        <p class="links">
+          <a href="https://doi.org/10.1109/iros61738.2026.11776503">DOI</a>
+          <a href="https://rasevents.org/uploads/documents/pdfviewer/17/84/237080-2351.pdf">PDF</a>
+          <a href="https://rasevents.org/uploads/documents/pdfviewer/7a/56/241832-WRASTLEIROS2026Poster.pdf">Poster</a>
+        </p>
       </article>
     </section>
 
@@ -89,10 +88,5 @@ const lang = Astro.params.lang as Lang;
   .links {
     display: flex;
     gap: 1rem;
-  }
-
-  .todo {
-    color: var(--text-secondary);
-    font-size: 0.92rem;
   }
 </style>
