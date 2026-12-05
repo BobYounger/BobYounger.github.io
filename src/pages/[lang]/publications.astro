@@ -31,36 +31,6 @@ const lang = Astro.params.lang as Lang;
     </section>
 
     <section class="pub-section">
-      <h2>{lang === 'zh' ? '审稿中' : 'Under review'}</h2>
-
-      <article class="pub-item">
-        <h3>{lang === 'zh' ? '智能体强化学习中的信用分配' : 'Credit assignment for agent RL'}</h3>
-        <p>
-          {lang === 'zh' ? (
-            <><strong>华骏扬</strong>（第一作者）等</>
-          ) : (
-            <><strong>Junyang Hua</strong> (first author), et al.</>
-          )}
-        </p>
-        <p class="venue">ICLR · {lang === 'zh' ? '投稿，审稿中' : 'submission, under review'}</p>
-        <!-- TODO: 补上这篇 ICLR 投稿的正式标题和链接 -->
-        <p class="todo">{lang === 'zh' ? '正式标题和链接待补。' : 'Official title and link are still to be added.'}</p>
-      </article>
-
-      <article class="pub-item">
-        <h3>Coder-Debugger credit learning</h3>
-        <p>
-          {lang === 'zh' ? (
-            <><strong>华骏扬</strong>（第一作者）等</>
-          ) : (
-            <><strong>Junyang Hua</strong> (first author), et al.</>
-          )}
-        </p>
-        <p class="venue">AAAI · {lang === 'zh' ? '投稿，审稿中' : 'submission, under review'}</p>
-        <!-- TODO: 补上这篇 AAAI 投稿的正式标题和链接 -->
-        <p class="todo">{lang === 'zh' ? '正式标题和链接待补。' : 'Official title and link are still to be added.'}</p>
-      </article>
-
       <article class="pub-item">
         <h3>JoyNexus</h3>
         <p>
@@ -70,8 +40,8 @@ const lang = Astro.params.lang as Lang;
             <><strong>Junyang Hua</strong> (second author), et al.</>
           )}
         </p>
-        <!-- TODO: 补上 JoyNexus 的会议/期刊、状态和链接 -->
-        <p class="todo">{lang === 'zh' ? '会议或期刊、状态和链接待补。' : 'Venue, status, and link are still to be added.'}</p>
+        <!-- TODO: 补上 JoyNexus 的会议或期刊和链接 -->
+        <p class="todo">{lang === 'zh' ? '会议或期刊和链接待补。' : 'Venue and link are still to be added.'}</p>
       </article>
     </section>
   </div>
