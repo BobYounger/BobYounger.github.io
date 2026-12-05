@@ -1,8 +1,16 @@
 ---
 import { render } from 'astro:content';
 import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import EssayLock from '../../../components/EssayLock.astro';
 import { LANGS, type Lang } from '../../../site.config';
 import { allArticles, bySlug, countEquations } from '../../../lib/articles';
+import {
+  ESSAY_CATEGORY,
+  encryptEssayHtml,
+  readEssayPassword,
+  warnMissingEssayPassword,
+  type EssayCipher,
+} from '../../../lib/essay-crypto';
 
 export async function getStaticPaths() {
   const slugs = [...new Set((await allArticles()).map((article) => article.slug))];
@@ -24,8 +32,23 @@ if (!article || !available) {
 }
 
 const fallbackFrom = bucket[lang] ? undefined : article.lang;
-const { Content } = await render(article.entry);
+const locked = article.entry.data.category === ESSAY_CATEGORY;
 const eqns = countEquations(article.entry.body ?? '');
+
+let cipher: EssayCipher | null = null;
+if (locked) {
+  const password = readEssayPassword();
+  const html = article.entry.rendered?.html;
+  if (!password) {
+    warnMissingEssayPassword();
+  } else if (!html) {
+    console.warn(`[essay-lock] ${article.entry.id} has no rendered HTML. Publishing the locked placeholder.`);
+  } else {
+    cipher = await encryptEssayHtml(html, password);
+  }
+}
+
+const Content = locked ? null : (await render(article.entry)).Content;
 ---
 
 <ArticleLayout
@@ -40,5 +63,5 @@ const eqns = countEquations(article.entry.body ?? '');
   eqns={eqns}
   fallbackFrom={fallbackFrom}
 >
-  <Content />
+  {locked ? <EssayLock lang={lang} cipher={cipher} /> : Content && <Content />}
 </ArticleLayout>

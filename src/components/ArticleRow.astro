@@ -4,6 +4,7 @@ import { formatDate } from '../lib/articles';
 import type { Lang } from '../site.config';
 import { t } from '../site.config';
 import { CATEGORIES, getCategoryLabel, seriesById } from '../lib/taxonomy';
+import { ESSAY_CATEGORY } from '../lib/essay-crypto';
 
 interface Props {
   article: ResolvedArticle;
@@ -17,15 +18,24 @@ const { title, date, category, tags, series, part } = entry.data;
 const categorySlug = CATEGORIES[category as keyof typeof CATEGORIES]?.slug;
 const seriesInfo = series ? seriesById(series) : undefined;
 const langLabel = (code: Lang) => (code === 'zh' ? '中文' : 'EN');
+const locked = category === ESSAY_CATEGORY;
+const lockLabel = lang === 'zh' ? '需要密码' : 'Password required';
 ---
 
 <article class="article-row">
   <time class="article-date" datetime={date.toISOString()}>{formatDate(date, lang)}</time>
   <div class="article-info">
     <h3 class="article-title">
-      <a href={`/${lang}/articles/${slug}/`}>{title}</a>
+      <a href={`/${lang}/articles/${slug}/`}>
+        {locked && (
+          <svg class="lock-icon" viewBox="0 0 24 24" aria-label={lockLabel} role="img">
+            <path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3H9z"/>
+          </svg>
+        )}
+        {title}
+      </a>
     </h3>
-    {entry.data.subtitle && <p class="subtitle">{entry.data.subtitle}</p>}
+    {!locked && entry.data.subtitle && <p class="subtitle">{entry.data.subtitle}</p>}
     <div class="article-meta">
       {categorySlug ? (
         <a class="category" href={`/${lang}/articles/c/${categorySlug}/`}>{getCategoryLabel(category, lang)}</a>
@@ -73,6 +83,14 @@ const langLabel = (code: Lang) => (code === 'zh' ? '中文' : 'EN');
 
   .article-title a:hover {
     color: var(--accent);
+  }
+
+  .lock-icon {
+    width: 0.9em;
+    height: 0.9em;
+    margin-right: 0.3rem;
+    vertical-align: -0.1em;
+    color: var(--text-secondary);
   }
 
   .subtitle {

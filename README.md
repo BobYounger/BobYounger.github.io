@@ -12,11 +12,21 @@ npm run dev
 npm run build
 ```
 
-`npm run build` 生成 `dist/`。GitHub Actions（`.github/workflows/deploy.yml`）在推到 `main` 之后用 `actions/deploy-pages` 发布。仓库的 Pages 来源需要设成 **GitHub Actions**，见部署说明。
+`npm run build` 生成 `dist/`。分类是「随笔」的文章在构建时用环境变量 `ESSAY_PASSWORD` 加密正文（AES-GCM，密钥由 PBKDF2 从该密码派生）。仓库里不要写这个密码。本地预览随笔时：
+
+```bash
+ESSAY_PASSWORD='你自己设的密码' npm run build
+```
+
+没设这个变量时构建仍会成功，随笔页面只显示锁定提示，正文不会以明文写进 HTML。GitHub Actions 从同名的 Actions secret 读入。
+
+随笔里用到的图片（例如 `fun.png`）仍是普通静态文件，知道地址就能打开。
+
+GitHub Actions（`.github/workflows/deploy.yml`）在推到 `main` 之后用 `actions/deploy-pages` 发布。仓库的 Pages 来源需要设成 **GitHub Actions**。
 
 ## 内容
 
-文章在 `src/content/articles/<lang>/<slug>.md`。同一 slug 的中英文是同一篇文章的两个文件。缺一种语言时，另一种语言的页面会显示已有正文，并注明缺翻译。
+文章在 `src/content/articles/<lang>/<slug>.md`。同一 slug 的中英文是同一篇文章的两个文件。缺一种语言时，另一种语言的页面会显示已有正文，并注明缺翻译。随笔的正文仍然是加密的。
 
 Front matter：
 
