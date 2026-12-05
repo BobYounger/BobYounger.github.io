@@ -25,14 +25,6 @@ export interface SeriesInfo {
 
 export const SERIES: SeriesInfo[] = [
   {
-    id: 'post-training-notes',
-    title: { zh: '后训练笔记', en: 'Post-training notes' },
-    description: {
-      zh: '阅读和推导笔记，不是论文。',
-      en: 'Reading notes and short derivations, not papers.',
-    },
-  },
-  {
     id: 'sglang-notes',
     title: { zh: 'sglang 学习笔记', en: 'SGLang notes' },
     description: {
