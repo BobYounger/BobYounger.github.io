@@ -32,6 +32,22 @@ export const SERIES: SeriesInfo[] = [
       en: 'Reading notes and short derivations, not papers.',
     },
   },
+  {
+    id: 'sglang-notes',
+    title: { zh: 'sglang 学习笔记', en: 'SGLang notes' },
+    description: {
+      zh: '用 SGLang 做推理时的记录。',
+      en: 'Notes from serving models with SGLang.',
+    },
+  },
+  {
+    id: 'paper-notes',
+    title: { zh: '论文阅读', en: 'Paper notes' },
+    description: {
+      zh: '读论文时的记录。',
+      en: 'Notes from reading papers.',
+    },
+  },
 ];
 
 export function seriesById(id: string): SeriesInfo {
