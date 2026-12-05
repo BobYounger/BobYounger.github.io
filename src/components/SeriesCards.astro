@@ -1,0 +1,68 @@
+---
+import type { Lang } from '../site.config';
+import { SERIES } from '../lib/taxonomy';
+import { seriesCounts } from '../lib/articles';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const counts = await seriesCounts();
+const visible = SERIES.filter((series) => (counts.get(series.id) ?? 0) > 0);
+---
+
+{visible.length > 0 && (
+  <div class="series-cards">
+    {visible.map((series) => (
+      <a class="series-card" href={`/${lang}/series/${series.id}/`}>
+        <span class="count">{counts.get(series.id) ?? 0}</span>
+        <span>
+          <strong>{series.title[lang]}</strong>
+          {series.description[lang] && <small>{series.description[lang]}</small>}
+        </span>
+      </a>
+    ))}
+  </div>
+)}
+
+<style>
+  .series-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 0.75rem;
+    margin: 0.5rem 0 2rem;
+  }
+
+  .series-card {
+    display: flex;
+    gap: 0.85rem;
+    align-items: center;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text-primary);
+  }
+
+  .series-card:hover {
+    border-color: var(--accent);
+  }
+
+  .count {
+    font-size: 1.4rem;
+    font-weight: 650;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .series-card strong,
+  .series-card small {
+    display: block;
+  }
+
+  .series-card small {
+    color: var(--text-secondary);
+    font-weight: 400;
+  }
+</style>

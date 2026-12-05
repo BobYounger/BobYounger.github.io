@@ -1,0 +1,44 @@
+---
+import { render } from 'astro:content';
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import { LANGS, type Lang } from '../../../site.config';
+import { allArticles, bySlug, countEquations } from '../../../lib/articles';
+
+export async function getStaticPaths() {
+  const slugs = [...new Set((await allArticles()).map((article) => article.slug))];
+  return LANGS.flatMap((lang) => slugs.map((slug) => ({ params: { lang, slug } })));
+}
+
+const lang = Astro.params.lang as Lang;
+const slugParam = Astro.params.slug;
+const slug = Array.isArray(slugParam) ? slugParam.join('/') : String(slugParam ?? '');
+const bucket = (await bySlug()).get(slug);
+if (!bucket) {
+  return Astro.redirect(`/${lang}/articles/`);
+}
+
+const available = LANGS.find((item) => bucket[item]);
+const article = bucket[lang] ?? (available ? bucket[available] : undefined);
+if (!article || !available) {
+  return Astro.redirect(`/${lang}/articles/`);
+}
+
+const fallbackFrom = bucket[lang] ? undefined : article.lang;
+const { Content } = await render(article.entry);
+const eqns = countEquations(article.entry.body ?? '');
+---
+
+<ArticleLayout
+  title={article.entry.data.title}
+  date={article.entry.data.date}
+  category={article.entry.data.category}
+  tags={article.entry.data.tags}
+  series={article.entry.data.series}
+  part={article.entry.data.part}
+  lang={lang}
+  minutes={article.minutes}
+  eqns={eqns}
+  fallbackFrom={fallbackFrom}
+>
+  <Content />
+</ArticleLayout>

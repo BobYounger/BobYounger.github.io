@@ -1,0 +1,52 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import ArticleRow from '../../../../components/ArticleRow.astro';
+import { LANGS, type Lang, t } from '../../../../site.config';
+import { liveArticles } from '../../../../lib/articles';
+import { CATEGORIES, categoryBySlug, getCategoryLabel, type CategoryKey } from '../../../../lib/taxonomy';
+
+export function getStaticPaths() {
+  return LANGS.flatMap((lang) =>
+    (Object.keys(CATEGORIES) as CategoryKey[]).map((key) => ({
+      params: { lang, category: CATEGORIES[key].slug },
+      props: { key },
+    })),
+  );
+}
+
+const lang = Astro.params.lang as Lang;
+const key = (Astro.props.key as CategoryKey | undefined) ?? categoryBySlug(Astro.params.category as string);
+if (!key) throw new Error(`Unknown category ${Astro.params.category}`);
+
+const L = t(lang);
+const label = getCategoryLabel(key, lang);
+const articles = (await liveArticles(lang)).filter((article) => article.entry.data.category === key);
+---
+
+<Base lang={lang} title={label} section="articles">
+  <div class="articles-page">
+    <p class="back"><a href={`/${lang}/articles/`}>{L.allArticles}</a></p>
+    <h1 class="big">{label}</h1>
+    <div class="articles-list">
+      {articles.map((article) => <ArticleRow article={article} lang={lang} />)}
+    </div>
+    {articles.length === 0 && (
+      <p class="empty-state">{lang === 'zh' ? '这个分类还没有文章。' : 'No articles in this category yet.'}</p>
+    )}
+  </div>
+</Base>
+
+<style>
+  .articles-page {
+    max-width: 52rem;
+    margin: 0 auto;
+  }
+
+  .back {
+    margin: 0 0 0.5rem;
+  }
+
+  .empty-state {
+    color: var(--text-secondary);
+  }
+</style>

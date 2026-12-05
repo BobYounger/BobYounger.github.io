@@ -1,0 +1,125 @@
+---
+import Base from '../../layouts/Base.astro';
+import { LANGS, type Lang } from '../../site.config';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+---
+
+<Base lang={lang} title={lang === 'zh' ? '经历' : 'Experience'} section="experience">
+  <div class="page-content">
+    <h1>{lang === 'zh' ? '经历' : 'Experience'}</h1>
+
+    <section>
+      <h2>{lang === 'zh' ? '教育' : 'Education'}</h2>
+      <article class="item">
+        <div class="head">
+          <h3>{lang === 'zh' ? '北京理工大学' : 'Beijing Institute of Technology'}</h3>
+          <span>2024 – 2027.06</span>
+        </div>
+        <p>
+          {lang === 'zh'
+            ? '控制科学与工程，硕士研究生，预计 2027 年 6 月毕业。'
+            : "Master's student in Control Science and Engineering, graduating June 2027."}
+        </p>
+      </article>
+      <article class="item">
+        <div class="head">
+          <h3>{lang === 'zh' ? '北京理工大学' : 'Beijing Institute of Technology'}</h3>
+          <span>2020 – 2024</span>
+        </div>
+        <p>{lang === 'zh' ? '自动化，本科。' : 'Bachelor’s degree in Automation.'}</p>
+      </article>
+    </section>
+
+    <section>
+      <h2>{lang === 'zh' ? '实习' : 'Internship'}</h2>
+      <article class="item">
+        <div class="head">
+          <h3>{lang === 'zh' ? '京东云 · 算法实习生' : 'JD Cloud · Algorithm intern'}</h3>
+          <span>2026.04 – 2026.08</span>
+        </div>
+        <ul>
+          <li>{lang === 'zh' ? '智能体 RAG 的上下文管理' : 'Context management for agentic RAG'}</li>
+          <li>{lang === 'zh' ? '智能体自进化' : 'Agent self-evolution'}</li>
+          <li>{lang === 'zh' ? 'JDtinker 多租户后训练平台' : 'JDtinker multi-tenant post-training platform'}</li>
+          <li>{lang === 'zh' ? '用 TileLang 做 MUSA FP8 / RoPE 算子优化' : 'MUSA FP8 / RoPE operator optimization in TileLang'}</li>
+        </ul>
+      </article>
+    </section>
+
+    <section>
+      <h2>{lang === 'zh' ? '其他' : 'Other'}</h2>
+      <article class="item">
+        <div class="head">
+          <h3>{lang === 'zh' ? 'RoboMaster 战队队长' : 'RoboMaster team captain'}</h3>
+          <!-- TODO: 补上担任队长的时间 -->
+          <span>{lang === 'zh' ? '时间待补' : 'dates to be added'}</span>
+        </div>
+        <p>{lang === 'zh' ? '曾任 RoboMaster 战队队长。' : 'Former RoboMaster team captain.'}</p>
+      </article>
+    </section>
+
+    <section>
+      <h2>{lang === 'zh' ? '方向' : 'Focus'}</h2>
+      <p>
+        {lang === 'zh'
+          ? '大模型系统与算法，智能体强化学习，后训练基础设施。'
+          : 'LLM systems and algorithms, agentic RL, and post-training infrastructure.'}
+      </p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .page-content {
+    max-width: 46rem;
+    margin: 0 auto;
+  }
+
+  .page-content h1 {
+    margin-top: 0;
+  }
+
+  section h2 {
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 1.15rem;
+  }
+
+  .item {
+    margin-bottom: 1.4rem;
+  }
+
+  .head {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: baseline;
+  }
+
+  .head h3 {
+    margin: 0;
+    font-size: 1.08rem;
+  }
+
+  .head span,
+  .item p {
+    color: var(--text-secondary);
+  }
+
+  .item p {
+    margin: 0.3rem 0 0;
+  }
+
+  @media (max-width: 700px) {
+    .head {
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+  }
+</style>

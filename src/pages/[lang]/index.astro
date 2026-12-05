@@ -1,0 +1,158 @@
+---
+import Base from '../../layouts/Base.astro';
+import { LANGS, type Lang, t, SITE } from '../../site.config';
+import { liveArticles } from '../../lib/articles';
+import ArticleRow from '../../components/ArticleRow.astro';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const L = t(lang);
+const articles = await liveArticles(lang);
+const recentArticles = articles.slice(0, 5);
+---
+
+<Base lang={lang} section="home">
+  <div class="home">
+    <section class="hero">
+      <h1>{SITE.title[lang]}</h1>
+      <p class="lead">{SITE.description[lang]}</p>
+      <p class="intro">
+        {lang === 'zh' 
+          ? '我是华骏扬，北京理工大学控制科学与工程专业在读研究生（2027.06 预计毕业）。研究方向为大模型系统/算法、智能体强化学习与后训练基础设施。' 
+          : "I'm Junyang Hua, a master's student in Control Science and Engineering at Beijing Institute of Technology (graduating June 2027). My research focuses on LLM systems/algorithms, Agentic RL and post-training infrastructure."
+        }
+      </p>
+      <div class="hero-links">
+        <a href={`/${lang}/articles/`} class="btn-primary">{L.articles}</a>
+        <a href={`/${lang}/about/`} class="btn-secondary">{L.about}</a>
+      </div>
+    </section>
+
+    <section class="recent">
+      <h2>{lang === 'zh' ? '最新文章' : 'Recent Articles'}</h2>
+      <div class="articles-list">
+        {recentArticles.map(article => (
+          <ArticleRow article={article} lang={lang} />
+        ))}
+      </div>
+      {articles.length > 5 && (
+        <div class="view-all">
+          <a href={`/${lang}/articles/`}>{lang === 'zh' ? '查看全部' : 'View all'} →</a>
+        </div>
+      )}
+    </section>
+  </div>
+</Base>
+
+<style>
+  .home {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  
+  .hero {
+    text-align: center;
+    padding: 4rem 0;
+    margin-bottom: 4rem;
+  }
+  
+  .hero h1 {
+    font-size: 3.5rem;
+    margin-top: 0;
+    margin-bottom: 1rem;
+  }
+  
+  .lead {
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+  }
+  
+  .intro {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    max-width: 700px;
+    margin: 0 auto 2rem;
+  }
+  
+  .hero-links {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+  
+  .btn-primary,
+  .btn-secondary {
+    padding: 0.75rem 2rem;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+  }
+  
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+  }
+  
+  .btn-secondary {
+    border: 2px solid var(--accent);
+    color: var(--accent);
+  }
+  
+  .btn-secondary:hover {
+    background: var(--accent);
+    color: white;
+    transform: translateY(-2px);
+  }
+  
+  .recent h2 {
+    margin-top: 0;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+  }
+  
+  .articles-list {
+    margin-bottom: 2rem;
+  }
+  
+  .view-all {
+    text-align: center;
+    margin-top: 2rem;
+  }
+  
+  .view-all a {
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+  
+  @media (max-width: 768px) {
+    .hero h1 {
+      font-size: 2.5rem;
+    }
+    
+    .lead {
+      font-size: 1.25rem;
+    }
+    
+    .hero-links {
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .btn-primary,
+    .btn-secondary {
+      width: 100%;
+      max-width: 300px;
+    }
+  }
+</style>

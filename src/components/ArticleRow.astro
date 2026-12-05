@@ -1,0 +1,121 @@
+---
+import type { ResolvedArticle } from '../lib/articles';
+import { formatDate } from '../lib/articles';
+import type { Lang } from '../site.config';
+import { t } from '../site.config';
+import { CATEGORIES, getCategoryLabel, seriesById } from '../lib/taxonomy';
+
+interface Props {
+  article: ResolvedArticle;
+  lang: Lang;
+}
+
+const { article, lang } = Astro.props;
+const L = t(lang);
+const { entry, slug, langs, eqns } = article;
+const { title, date, category, tags, series, part } = entry.data;
+const categorySlug = CATEGORIES[category as keyof typeof CATEGORIES]?.slug;
+const seriesInfo = series ? seriesById(series) : undefined;
+const langLabel = (code: Lang) => (code === 'zh' ? '中文' : 'EN');
+---
+
+<article class="article-row">
+  <time class="article-date" datetime={date.toISOString()}>{formatDate(date, lang)}</time>
+  <div class="article-info">
+    <h3 class="article-title">
+      <a href={`/${lang}/articles/${slug}/`}>{title}</a>
+    </h3>
+    {entry.data.subtitle && <p class="subtitle">{entry.data.subtitle}</p>}
+    <div class="article-meta">
+      {categorySlug ? (
+        <a class="category" href={`/${lang}/articles/c/${categorySlug}/`}>{getCategoryLabel(category, lang)}</a>
+      ) : (
+        <span class="category">{getCategoryLabel(category, lang)}</span>
+      )}
+      <span class="langs">{langs.map(langLabel).join(' / ')}</span>
+      {eqns > 0 && <span>{eqns} {L.equations}</span>}
+      {seriesInfo && (
+        <a class="series-pill" href={`/${lang}/series/${seriesInfo.id}/`}>
+          {seriesInfo.title[lang]}{part != null ? ` ${part}` : ''}
+        </a>
+      )}
+      {tags.map((tag) => <span class="tag">{tag}</span>)}
+    </div>
+  </div>
+</article>
+
+<style>
+  .article-row {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 1.25rem;
+    padding: 1.15rem 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .article-date {
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+    padding-top: 0.2rem;
+  }
+
+  .article-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .article-title a {
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
+  .article-title a:hover {
+    color: var(--accent);
+  }
+
+  .subtitle {
+    margin: 0.25rem 0 0;
+    color: var(--text-secondary);
+  }
+
+  .article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.7rem;
+    align-items: center;
+    margin-top: 0.4rem;
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+  }
+
+  .category {
+    color: var(--text-primary);
+  }
+
+  .langs {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .series-pill,
+  .tag {
+    padding: 0.05rem 0.45rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    text-decoration: none;
+    color: var(--text-secondary);
+  }
+
+  .series-pill:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  @media (max-width: 700px) {
+    .article-row {
+      grid-template-columns: 1fr;
+      gap: 0.2rem;
+    }
+  }
+</style>
