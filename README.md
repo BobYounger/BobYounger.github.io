@@ -56,4 +56,4 @@ draft: false
 
 ## 待补
 
-见仓库里带 `TODO` 的页面，主要是论文的正式标题和链接、JoyNexus 的发表信息，以及 RoboMaster 队长的起止时间。`grpo-objective` 是一篇用来确认 KaTeX 的阅读笔记，不需要的话可以删掉它和 `post-training-notes` 系列。
+见仓库里带 `TODO` 的页面，主要是 WRASTLE 的正式标题、作者列表和链接，以及 RoboMaster 队长的起止时间。`grpo-objective` 是一篇用来确认 KaTeX 的阅读笔记，不需要的话可以删掉它和 `post-training-notes` 系列。
