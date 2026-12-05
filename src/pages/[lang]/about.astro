@@ -1,0 +1,111 @@
+---
+import Base from '../../layouts/Base.astro';
+import { LANGS, type Lang, SITE } from '../../site.config';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+---
+
+<Base lang={lang} title={lang === 'zh' ? '关于' : 'About'} section="about">
+  <div class="page-content">
+    {lang === 'zh' ? (
+      <>
+        <h1>关于我</h1>
+        
+        <div class="about-section">
+          <h2>个人信息</h2>
+          <p><strong>姓名：</strong>华骏扬</p>
+          <p><strong>GitHub：</strong><a href={`https://github.com/${SITE.github}`} target="_blank" rel="noopener noreferrer">@{SITE.github}</a></p>
+          <p><strong>X：</strong><a href={`https://x.com/${SITE.twitter}`} target="_blank" rel="noopener noreferrer">@{SITE.twitter}</a></p>
+          <p><strong>邮箱：</strong><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+        </div>
+
+        <div class="about-section">
+          <h2>教育背景</h2>
+          <p><strong>北京理工大学</strong></p>
+          <ul>
+            <li>控制科学与工程 硕士研究生（2024-2027.06 预计毕业）</li>
+            <li>自动化 本科（2020-2024）</li>
+          </ul>
+        </div>
+
+        <div class="about-section">
+          <h2>研究方向</h2>
+          <p>大模型系统/算法、智能体强化学习与后训练基础设施</p>
+        </div>
+
+        <div class="about-section">
+          <h2>关于本站</h2>
+          <p>本站使用 <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a> 构建，部署在 GitHub Pages。</p>
+          <p>设计灵感来自 <a href="https://normaluhr.github.io" target="_blank" rel="noopener noreferrer">NormalUhr.github.io</a>（Apache 2.0 许可证）。</p>
+        </div>
+      </>
+    ) : (
+      <>
+        <h1>About Me</h1>
+        
+        <div class="about-section">
+          <h2>Contact</h2>
+          <p><strong>Name:</strong> Junyang Hua (华骏扬)</p>
+          <p><strong>GitHub:</strong> <a href={`https://github.com/${SITE.github}`} target="_blank" rel="noopener noreferrer">@{SITE.github}</a></p>
+          <p><strong>X:</strong> <a href={`https://x.com/${SITE.twitter}`} target="_blank" rel="noopener noreferrer">@{SITE.twitter}</a></p>
+          <p><strong>Email:</strong> <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+        </div>
+
+        <div class="about-section">
+          <h2>Education</h2>
+          <p><strong>Beijing Institute of Technology</strong></p>
+          <ul>
+            <li>M.S. in Control Science and Engineering (2024-2027.06, expected)</li>
+            <li>B.S. in Automation (2020-2024)</li>
+          </ul>
+        </div>
+
+        <div class="about-section">
+          <h2>Research Interests</h2>
+          <p>LLM systems/algorithms, Agentic RL and post-training infrastructure</p>
+        </div>
+
+        <div class="about-section">
+          <h2>About This Site</h2>
+          <p>This site is built with <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a> and deployed on GitHub Pages.</p>
+          <p>Design inspired by <a href="https://normaluhr.github.io" target="_blank" rel="noopener noreferrer">NormalUhr.github.io</a> (Apache 2.0 License).</p>
+        </div>
+      </>
+    )}
+  </div>
+</Base>
+
+<style>
+  .page-content {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .page-content h1 {
+    margin-top: 0;
+    margin-bottom: 2rem;
+  }
+  
+  .about-section {
+    margin-bottom: 3rem;
+  }
+  
+  .about-section h2 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--accent);
+  }
+  
+  .about-section p {
+    margin-bottom: 0.75rem;
+  }
+  
+  .about-section ul {
+    margin-top: 0.5rem;
+  }
+</style>

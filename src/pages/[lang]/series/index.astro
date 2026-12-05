@@ -1,0 +1,36 @@
+---
+import Base from '../../../layouts/Base.astro';
+import SeriesCards from '../../../components/SeriesCards.astro';
+import { LANGS, type Lang, t } from '../../../site.config';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const L = t(lang);
+---
+
+<Base lang={lang} title={L.series} section="series">
+  <div class="page">
+    <h1 class="big">{L.series}</h1>
+    <p class="lead">
+      {lang === 'zh'
+        ? '同一主题下按顺序排好的文章。'
+        : 'Articles that belong together, listed in order.'}
+    </p>
+    <SeriesCards lang={lang} />
+  </div>
+</Base>
+
+<style>
+  .page {
+    max-width: 52rem;
+    margin: 0 auto;
+  }
+
+  .lead {
+    color: var(--text-secondary);
+    margin-top: -0.5rem;
+  }
+</style>

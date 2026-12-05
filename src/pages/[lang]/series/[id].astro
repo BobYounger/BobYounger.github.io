@@ -1,0 +1,51 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ArticleRow from '../../../components/ArticleRow.astro';
+import { LANGS, type Lang, t } from '../../../site.config';
+import { allArticles, articlesInSeries } from '../../../lib/articles';
+import { SERIES, seriesById } from '../../../lib/taxonomy';
+
+export async function getStaticPaths() {
+  const fromPosts = (await allArticles())
+    .map((article) => article.entry.data.series)
+    .filter((id): id is string => Boolean(id));
+  const ids = [...new Set([...SERIES.map((series) => series.id), ...fromPosts])];
+  return LANGS.flatMap((lang) => ids.map((id) => ({ params: { lang, id } })));
+}
+
+const lang = Astro.params.lang as Lang;
+const id = Astro.params.id as string;
+const L = t(lang);
+const series = seriesById(id);
+const articles = await articlesInSeries(id, lang);
+---
+
+<Base lang={lang} title={series.title[lang]} section="series">
+  <div class="page">
+    <p class="back"><a href={`/${lang}/articles/`}>{L.articles}</a></p>
+    <h1 class="big">{series.title[lang]}</h1>
+    {series.description[lang] && <p class="lead">{series.description[lang]}</p>}
+    <div class="articles-list">
+      {articles.map((article) => <ArticleRow article={article} lang={lang} />)}
+    </div>
+    {articles.length === 0 && (
+      <p>{lang === 'zh' ? '这个系列还没有文章。' : 'This series has no articles yet.'}</p>
+    )}
+  </div>
+</Base>
+
+<style>
+  .page {
+    max-width: 52rem;
+    margin: 0 auto;
+  }
+
+  .back {
+    margin: 0;
+  }
+
+  .lead {
+    color: var(--text-secondary);
+    margin-top: -0.5rem;
+  }
+</style>

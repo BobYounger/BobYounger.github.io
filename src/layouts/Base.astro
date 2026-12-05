@@ -1,0 +1,98 @@
+---
+import type { Lang } from '../site.config';
+import { SITE, NAV } from '../site.config';
+import 'katex/dist/katex.min.css';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  lang: Lang;
+  section?: string;
+}
+
+const { title, description, lang, section } = Astro.props;
+const pageTitle = title ? `${title} | ${SITE.title[lang]}` : SITE.title[lang];
+const pageDescription = description || SITE.description[lang];
+const otherLang: Lang = lang === 'zh' ? 'en' : 'zh';
+const rest = Astro.url.pathname.replace(/^\/(zh|en)/, '') || '/';
+const otherHref = `/${otherLang}${rest.startsWith('/') ? rest : `/${rest}`}`;
+---
+
+<!DOCTYPE html>
+<html lang={lang}>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{pageTitle}</title>
+  <meta name="description" content={pageDescription}>
+  <meta name="author" content={SITE.author[lang]}>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="sitemap" href="/sitemap-index.xml">
+  <link rel="alternate" type="application/rss+xml" title={SITE.title.zh} href="/rss.xml">
+  <meta property="og:title" content={pageTitle}>
+  <meta property="og:description" content={pageDescription}>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content={SITE.title[lang]}>
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content={pageTitle}>
+  <meta name="twitter:description" content={pageDescription}>
+  <meta name="twitter:site" content={`@${SITE.twitter}`}>
+  <script is:inline>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-wrapper">
+      <a class="nav-brand" href={`/${lang}/`}>{SITE.author[lang]}</a>
+      <div class="nav-links">
+        <a href={`/${lang}/articles/`} class:list={[{ active: section === 'articles' || section === 'series' }]}>{NAV.articles[lang]}</a>
+        <a href={`/${lang}/publications/`} class:list={[{ active: section === 'publications' }]}>{NAV.publications[lang]}</a>
+        <a href={`/${lang}/experience/`} class:list={[{ active: section === 'experience' }]}>{NAV.experience[lang]}</a>
+        <a href={`/${lang}/about/`} class:list={[{ active: section === 'about' }]}>{NAV.about[lang]}</a>
+        <a class="lang-switch" href={otherHref}>{otherLang === 'zh' ? '中文' : 'EN'}</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label={lang === 'zh' ? '切换深色模式' : 'Toggle color theme'}></button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <p>&copy; {new Date().getFullYear()} {SITE.author[lang]}</p>
+      <div class="footer-links">
+        <a href={`https://github.com/${SITE.github}`} target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href={`https://x.com/${SITE.twitter}`} target="_blank" rel="noopener noreferrer">X</a>
+        <a href={`mailto:${SITE.email}`}>Email</a>
+        <a href="/rss.xml">RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script is:inline>
+    (function () {
+      var button = document.getElementById('theme-toggle');
+      function label() {
+        var dark = document.documentElement.dataset.theme === 'dark';
+        button.textContent = dark ? 'Light' : 'Dark';
+      }
+      label();
+      button.addEventListener('click', function () {
+        var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        label();
+      });
+    })();
+  </script>
+</body>
+</html>

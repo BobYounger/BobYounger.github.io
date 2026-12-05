@@ -1,0 +1,149 @@
+---
+import Base from './Base.astro';
+import type { Lang } from '../site.config';
+import { t } from '../site.config';
+import { formatDate } from '../lib/articles';
+import { getCategoryLabel, seriesById, CATEGORIES } from '../lib/taxonomy';
+
+interface Props {
+  title: string;
+  date: Date;
+  category: string;
+  tags: string[];
+  lang: Lang;
+  series?: string;
+  part?: number | null;
+  minutes: number;
+  eqns: number;
+  fallbackFrom?: Lang;
+}
+
+const { title, date, category, tags, lang, series, part, minutes, eqns, fallbackFrom } = Astro.props;
+const L = t(lang);
+const seriesInfo = series ? seriesById(series) : undefined;
+const categorySlug = CATEGORIES[category as keyof typeof CATEGORIES]?.slug;
+---
+
+<Base title={title} lang={lang} section="articles">
+  <article class="article">
+    <header class="article-header">
+      <p class="eyebrow">
+        {categorySlug ? (
+          <a href={`/${lang}/articles/c/${categorySlug}/`}>{getCategoryLabel(category, lang)}</a>
+        ) : (
+          <span>{getCategoryLabel(category, lang)}</span>
+        )}
+        {seriesInfo && (
+          <a href={`/${lang}/series/${seriesInfo.id}/`}>
+            {seriesInfo.title[lang]}{part != null ? ` ${part}` : ''}
+          </a>
+        )}
+      </p>
+      <h1>{title}</h1>
+      <div class="article-meta">
+        <time datetime={date.toISOString()}>{formatDate(date, lang)}</time>
+        <span>{minutes} {L.minutes}</span>
+        {eqns > 0 && <span>{eqns} {L.equations}</span>}
+      </div>
+      {tags.length > 0 && (
+        <div class="article-tags">
+          {tags.map((tag) => <span class="tag">{tag}</span>)}
+        </div>
+      )}
+      {fallbackFrom && (
+        <p class="fallback-note">
+          {lang === 'en'
+            ? 'This article is only written in Chinese. The original is shown below.'
+            : '这篇文章目前只有英文版，下面是原文。'}
+        </p>
+      )}
+    </header>
+    <div class="article-content">
+      <slot />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .article {
+    max-width: 42rem;
+    margin: 0 auto;
+  }
+
+  .article-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .eyebrow {
+    display: flex;
+    gap: 0.75rem;
+    margin: 0 0 0.75rem;
+    font-size: 0.92rem;
+  }
+
+  .article-header h1 {
+    margin: 0 0 0.85rem;
+    font-size: 2.35rem;
+    letter-spacing: -0.02em;
+  }
+
+  .article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .article-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.9rem;
+  }
+
+  .tag {
+    padding: 0.12rem 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+  }
+
+  .fallback-note {
+    margin-top: 1.25rem;
+    padding: 0.75rem 0.9rem;
+    background: var(--bg-secondary);
+    border-radius: 8px;
+    color: var(--text-secondary);
+  }
+
+  .article-content {
+    font-family: var(--serif);
+    font-size: 1.08rem;
+    line-height: 1.8;
+  }
+
+  .article-content :global(p) {
+    margin: 1.15rem 0;
+  }
+
+  .article-content :global(h1),
+  .article-content :global(h2),
+  .article-content :global(h3) {
+    font-family: var(--sans);
+    letter-spacing: -0.02em;
+  }
+
+  .article-content :global(.katex-display) {
+    margin: 1.4rem 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  @media (max-width: 768px) {
+    .article-header h1 {
+      font-size: 1.85rem;
+    }
+  }
+</style>

@@ -1,0 +1,67 @@
+---
+import { render } from 'astro:content';
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import EssayLock from '../../../components/EssayLock.astro';
+import { LANGS, type Lang } from '../../../site.config';
+import { allArticles, bySlug, countEquations } from '../../../lib/articles';
+import {
+  ESSAY_CATEGORY,
+  encryptEssayHtml,
+  readEssayPassword,
+  warnMissingEssayPassword,
+  type EssayCipher,
+} from '../../../lib/essay-crypto';
+
+export async function getStaticPaths() {
+  const slugs = [...new Set((await allArticles()).map((article) => article.slug))];
+  return LANGS.flatMap((lang) => slugs.map((slug) => ({ params: { lang, slug } })));
+}
+
+const lang = Astro.params.lang as Lang;
+const slugParam = Astro.params.slug;
+const slug = Array.isArray(slugParam) ? slugParam.join('/') : String(slugParam ?? '');
+const bucket = (await bySlug()).get(slug);
+if (!bucket) {
+  return Astro.redirect(`/${lang}/articles/`);
+}
+
+const available = LANGS.find((item) => bucket[item]);
+const article = bucket[lang] ?? (available ? bucket[available] : undefined);
+if (!article || !available) {
+  return Astro.redirect(`/${lang}/articles/`);
+}
+
+const fallbackFrom = bucket[lang] ? undefined : article.lang;
+const locked = article.entry.data.category === ESSAY_CATEGORY;
+const eqns = countEquations(article.entry.body ?? '');
+
+let cipher: EssayCipher | null = null;
+if (locked) {
+  const password = readEssayPassword();
+  const html = article.entry.rendered?.html;
+  if (!password) {
+    warnMissingEssayPassword();
+  } else if (!html) {
+    console.warn(`[essay-lock] ${article.entry.id} has no rendered HTML. Publishing the locked placeholder.`);
+  } else {
+    cipher = await encryptEssayHtml(html, password);
+  }
+}
+
+const Content = locked ? null : (await render(article.entry)).Content;
+---
+
+<ArticleLayout
+  title={article.entry.data.title}
+  date={article.entry.data.date}
+  category={article.entry.data.category}
+  tags={article.entry.data.tags}
+  series={article.entry.data.series}
+  part={article.entry.data.part}
+  lang={lang}
+  minutes={article.minutes}
+  eqns={eqns}
+  fallbackFrom={fallbackFrom}
+>
+  {locked ? <EssayLock lang={lang} cipher={cipher} /> : Content && <Content />}
+</ArticleLayout>

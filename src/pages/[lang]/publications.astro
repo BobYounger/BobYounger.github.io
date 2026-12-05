@@ -1,0 +1,119 @@
+---
+import Base from '../../layouts/Base.astro';
+import { LANGS, type Lang } from '../../site.config';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+---
+
+<Base lang={lang} title={lang === 'zh' ? '论文' : 'Publications'} section="publications">
+  <div class="page-content">
+    <h1>{lang === 'zh' ? '论文' : 'Publications'}</h1>
+
+    <section class="pub-section">
+      <h2>{lang === 'zh' ? '已接收' : 'Accepted'}</h2>
+      <article class="pub-item">
+        <h3>WRASTLE: STL + PSRO safe RL</h3>
+        <p>
+          {lang === 'zh' ? (
+            <><strong>华骏扬</strong>（第一作者）等</>
+          ) : (
+            <><strong>Junyang Hua</strong> (first author), et al.</>
+          )}
+        </p>
+        <p class="venue">IROS 2026 · {lang === 'zh' ? '已接收' : 'accepted'}</p>
+        <!-- TODO: 补上论文的完整标题、作者列表和链接 -->
+        <p class="todo">{lang === 'zh' ? '完整标题、作者列表和链接待补。' : 'Full title, author list, and link are still to be added.'}</p>
+      </article>
+    </section>
+
+    <section class="pub-section">
+      <h2>{lang === 'zh' ? '审稿中' : 'Under review'}</h2>
+
+      <article class="pub-item">
+        <h3>{lang === 'zh' ? '智能体强化学习中的信用分配' : 'Credit assignment for agent RL'}</h3>
+        <p>
+          {lang === 'zh' ? (
+            <><strong>华骏扬</strong>（第一作者）等</>
+          ) : (
+            <><strong>Junyang Hua</strong> (first author), et al.</>
+          )}
+        </p>
+        <p class="venue">ICLR · {lang === 'zh' ? '投稿，审稿中' : 'submission, under review'}</p>
+        <!-- TODO: 补上这篇 ICLR 投稿的正式标题和链接 -->
+        <p class="todo">{lang === 'zh' ? '正式标题和链接待补。' : 'Official title and link are still to be added.'}</p>
+      </article>
+
+      <article class="pub-item">
+        <h3>Coder-Debugger credit learning</h3>
+        <p>
+          {lang === 'zh' ? (
+            <><strong>华骏扬</strong>（第一作者）等</>
+          ) : (
+            <><strong>Junyang Hua</strong> (first author), et al.</>
+          )}
+        </p>
+        <p class="venue">AAAI · {lang === 'zh' ? '投稿，审稿中' : 'submission, under review'}</p>
+        <!-- TODO: 补上这篇 AAAI 投稿的正式标题和链接 -->
+        <p class="todo">{lang === 'zh' ? '正式标题和链接待补。' : 'Official title and link are still to be added.'}</p>
+      </article>
+
+      <article class="pub-item">
+        <h3>JoyNexus</h3>
+        <p>
+          {lang === 'zh' ? (
+            <><strong>华骏扬</strong>（第二作者）等</>
+          ) : (
+            <><strong>Junyang Hua</strong> (second author), et al.</>
+          )}
+        </p>
+        <!-- TODO: 补上 JoyNexus 的会议/期刊、状态和链接 -->
+        <p class="todo">{lang === 'zh' ? '会议或期刊、状态和链接待补。' : 'Venue, status, and link are still to be added.'}</p>
+      </article>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .page-content {
+    max-width: 46rem;
+    margin: 0 auto;
+  }
+
+  .page-content h1 {
+    margin-top: 0;
+  }
+
+  .pub-section h2 {
+    margin-bottom: 1rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 1.15rem;
+  }
+
+  .pub-item {
+    margin: 0 0 1.25rem;
+    padding: 1rem 0 0.25rem;
+  }
+
+  .pub-item h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1.15rem;
+  }
+
+  .pub-item p {
+    margin: 0.2rem 0;
+  }
+
+  .venue {
+    color: var(--text-secondary);
+  }
+
+  .todo {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+  }
+</style>

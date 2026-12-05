@@ -1,0 +1,87 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ArticleRow from '../../../components/ArticleRow.astro';
+import SeriesCards from '../../../components/SeriesCards.astro';
+import { LANGS, type Lang, t } from '../../../site.config';
+import { liveArticles, categoryCounts } from '../../../lib/articles';
+import { CATEGORIES, getCategoryLabel } from '../../../lib/taxonomy';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const L = t(lang);
+const articles = await liveArticles(lang);
+const counts = await categoryCounts(lang);
+---
+
+<Base lang={lang} title={L.articles} section="articles">
+  <div class="articles-page">
+    <h1 class="big">{L.articles}</h1>
+
+    <nav class="chips" aria-label={L.category}>
+      <a class="chip active" href={`/${lang}/articles/`}>{L.all} {articles.length}</a>
+      {Object.entries(CATEGORIES).map(([key, value]) => (
+        <a class="chip" href={`/${lang}/articles/c/${value.slug}/`}>
+          {getCategoryLabel(key, lang)} {counts.get(key) ?? 0}
+        </a>
+      ))}
+    </nav>
+
+    <h2 class="section-label">{L.series}</h2>
+    <SeriesCards lang={lang} />
+
+    <h2 class="section-label">
+      {articles.length} {articles.length === 1 ? L.article : L.articles_n}
+    </h2>
+    <div class="articles-list">
+      {articles.map((article) => <ArticleRow article={article} lang={lang} />)}
+    </div>
+    {articles.length === 0 && (
+      <p class="empty-state">{lang === 'zh' ? '暂无文章' : 'No articles yet'}</p>
+    )}
+  </div>
+</Base>
+
+<style>
+  .articles-page {
+    max-width: 52rem;
+    margin: 0 auto;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0 0 2rem;
+  }
+
+  .chip {
+    padding: 0.25rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+
+  .chip.active,
+  .chip:hover {
+    color: var(--text-primary);
+    border-color: var(--text-primary);
+  }
+
+  .section-label {
+    margin: 0 0 0.4rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .empty-state {
+    color: var(--text-secondary);
+    padding: 2rem 0;
+  }
+</style>
